@@ -1,0 +1,33 @@
+[workspace]
+authors = ["Logan Lang <lllangWV@gmail.com>"]
+channels = ["conda-forge"]
+name = "PixiVariantsExample"
+platforms = ["linux-64"]
+version = "0.1.0"
+preview = [ "pixi-build" ]
+
+
+[workspace.build-variants]
+cuda = ["12.0"]
+pytorch-gpu = [">=2.*"]
+python = ["3.11.*","3.12.*"]
+
+
+[feature.py313.system-requirements]
+cuda = "12.0"
+
+[feature.py313.dependencies]
+python = "3.13.*"
+pointops = { path = "libs/pointops" }
+
+[feature.py312.system-requirements]
+cuda = "12.0"
+
+[feature.py312.dependencies]
+python = "3.12.*"
+pointops = { path = "libs/pointops" }
+
+
+[environments]
+py312 ={ features=["py312"], no-default-feature=true }
+py313 = { features=["py313"], no-default-feature=true}
